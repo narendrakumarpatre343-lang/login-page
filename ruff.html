@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 30px;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .input-box {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .input-box label {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    .input-box input:focus {
+      border-color: #667eea;
+    }
+
+    .show-pass {
+      font-size: 13px;
+      margin-top: 5px;
+      cursor: pointer;
+      color: #667eea;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #667eea;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    .msg {
+      margin-top: 15px;
+      font-size: 14px;
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <div class="input-box">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Enter username">
+    </div>
+
+    <div class="input-box">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password">
+      <div class="show-pass" onclick="togglePassword()">Show / Hide</div>
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      var pass = document.getElementById("password");
+      pass.type = pass.type === "password" ? "text" : "password";
+    }
+
+    function login() {
+      var user = document.getElementById("username").value;
+      var pass = document.getElementById("password").value;
+      var msg = document.getElementById("msg");
+
+      if (user === "" || pass === "") {
+        msg.innerHTML = "Please fill all fields";
+        return;
+      }
+
+      // Demo login credentials
+      if (user === "admin" && pass === "12345") {
+        msg.style.color = "green";
+        msg.innerHTML = "Login Successful ✔";
+        alert("Welcome " + user);
+      } else {
+        msg.style.color = "red";
+        msg.innerHTML = "Invalid Username or Password";
+      }
+    }
+  </script>
+
+</body>
+</html>
